@@ -1,0 +1,18 @@
+{
+  "activePromo": {
+    "enabled": true,
+    "code": "BETAFCR",
+    "percentOff": 50,
+    "autoApply": true,
+    "badge": "Beta Access · 50% Off First Month",
+    "bannerMarkdown": "Use code **`BETAFCR`** for **50% off your first month** while we test beta access to the Managed AI gateway — automatically applied at checkout.",
+    "footnoteMarkdown": "*50% off applies to your first billing month with code **`BETAFCR`** to test beta access to the Managed AI gateway. Renews at the regular monthly price thereafter. Cancel anytime."
+  },
+  "codes": {
+    "BETAFCR": {
+      "percentOff": 50,
+      "emailHeaderTitle": "Beta Access Discount Applied (BETAFCR — 50% Off First Month)",
+      "emailHeaderMarkdown": "You subscribed using the **`BETAFCR`** beta access discount (**50% off your first month**). After your first month, your subscription will renew at the regular monthly price unless you cancel beforehand.\n\nBecause this discount is specifically for testing beta access to the Managed AI gateway, if you run into any bugs or unexpected behavior, please report them on our [GitHub Issues page](https://github.com/obsidian-full-calendar-remastered/plugin-full-calendar/issues) or email [support@full-calendar-remastered.in](mailto:support@full-calendar-remastered.in)."
+    }
+  }
+}

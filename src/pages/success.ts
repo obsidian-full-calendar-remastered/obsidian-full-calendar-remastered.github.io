@@ -9,6 +9,8 @@ interface ClaimReadyResponse {
   status: 'ready';
   license_key: string;
   plan_tier: 'pro' | 'power';
+  subscription_id?: string;
+  customer_portal_url?: string | null;
 }
 
 interface ClaimPendingResponse {
@@ -32,8 +34,42 @@ function escapeHtml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
-function renderKeyCard(container: HTMLElement, licenseKey: string, planTier: 'pro' | 'power'): void {
+function renderKeyCard(
+  container: HTMLElement,
+  licenseKey: string,
+  planTier: 'pro' | 'power',
+  subscriptionId?: string,
+  customerPortalUrl?: string | null
+): void {
   const tierLabel = planTier === 'power' ? 'Power Plan' : 'Pro Plan';
+  const safePortalUrl =
+    typeof customerPortalUrl === 'string' && customerPortalUrl.startsWith('https://')
+      ? customerPortalUrl
+      : null;
+
+  const portalSectionHtml = safePortalUrl
+    ? `
+      <div class="license-portal-bar">
+        <div>
+          <strong style="color: var(--text-primary); font-size: 0.9rem">Manage your subscription</strong>
+          <p style="margin-top: 2px; font-size: 0.84rem; color: var(--text-secondary)">
+            View invoices, upgrade or downgrade plans, update payment details, or cancel anytime.${
+              subscriptionId ? ` Subscription ID: <code>${escapeHtml(subscriptionId)}</code>` : ''
+            }
+          </p>
+        </div>
+        <a
+          class="btn btn-secondary btn-sm"
+          href="${escapeHtml(safePortalUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Manage Subscription ↗
+        </a>
+      </div>
+    `
+    : '';
+
   container.hidden = false;
   container.innerHTML = `
     <div class="license-reveal-card">
@@ -47,6 +83,7 @@ function renderKeyCard(container: HTMLElement, licenseKey: string, planTier: 'pr
           Copy License Key
         </button>
       </div>
+      ${portalSectionHtml}
     </div>
   `;
 
@@ -95,7 +132,13 @@ async function pollForLicenseKey(container: HTMLElement, claimToken: string): Pr
             // Ignore storage errors
           }
           trackEvent('license_revealed', { plan_tier: data.plan_tier });
-          renderKeyCard(container, data.license_key, data.plan_tier);
+          renderKeyCard(
+            container,
+            data.license_key,
+            data.plan_tier,
+            data.subscription_id,
+            data.customer_portal_url
+          );
           return;
         }
       } else if (res.status === 400) {

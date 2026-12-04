@@ -151,7 +151,8 @@ async function createOneTimeClaimToken(): Promise<{ claimToken: string; claimTok
 
 export async function openPlanCheckout(
   planId: PaidPlanId,
-  customerEmail?: string
+  customerEmail?: string,
+  discountCode?: string
 ): Promise<void> {
   const config = getPaddleConfig();
   if (!isPaddleConfigured(config)) {
@@ -167,6 +168,7 @@ export async function openPlanCheckout(
 
   const priceId = getPriceIdForPlan(planId, config);
   const trimmedEmail = customerEmail?.trim();
+  const trimmedDiscount = discountCode?.trim();
 
   const { claimToken, claimTokenHash } = await createOneTimeClaimToken();
   inMemoryClaimToken = claimToken;
@@ -185,6 +187,7 @@ export async function openPlanCheckout(
 
   paddle.Checkout.open({
     items: [{ priceId, quantity: 1 }],
+    ...(trimmedDiscount ? { discountCode: trimmedDiscount } : {}),
     customData,
     ...(trimmedEmail ? { customer: { email: trimmedEmail } } : {}),
     settings: {

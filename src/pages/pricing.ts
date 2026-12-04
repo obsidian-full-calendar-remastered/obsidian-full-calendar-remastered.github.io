@@ -4,6 +4,12 @@ import { getPaddleConfig, isPaddleConfigured } from '../config/paddle';
 import { PLANS, SITE, type PaidPlanId, type PlanSpec } from '../config/site';
 import { trackEvent } from '../services/analytics';
 import {
+  computeDiscountedPriceDisplay,
+  loadActivePromo,
+  renderSafeInlineMarkdown,
+  type ActivePromoConfig
+} from '../services/discounts';
+import {
   fetchLocalizedPrices,
   getPendingClaimToken,
   onCheckoutCompleted,
@@ -48,6 +54,7 @@ function renderPlanCard(plan: PlanSpec, highlightedPlan: string | null): string 
       <div class="pricing-tier">${plan.name}</div>
       <p class="pricing-subtitle">${plan.tagline}</p>
       <div class="pricing-price-row">
+        <span class="pricing-amount-original" data-price-original="${plan.id}" hidden></span>
         <span class="pricing-amount" data-price-amount="${plan.id}">${plan.fallbackPrice}</span>
         <span class="pricing-cadence">${plan.cadence}</span>
       </div>
@@ -81,15 +88,88 @@ function setStatusBanner(
   }
 }
 
-function applyLocalizedPrices(prices: LocalizedPriceMap): void {
+function renderDisplayedPrices(
+  basePrices: Record<PaidPlanId, string>,
+  taxLabels: Partial<Record<PaidPlanId, string>>,
+  promo: ActivePromoConfig | null
+): void {
   for (const planId of ['pro', 'power'] as const) {
-    const entry = prices[planId];
-    if (!entry) continue;
-
+    const basePrice = basePrices[planId];
     const amountEl = document.querySelector<HTMLElement>(`[data-price-amount="${planId}"]`);
+    const originalEl = document.querySelector<HTMLElement>(`[data-price-original="${planId}"]`);
     const taxEl = document.querySelector<HTMLElement>(`[data-price-tax="${planId}"]`);
-    if (amountEl) amountEl.textContent = entry.formattedTotal;
-    if (taxEl) taxEl.textContent = entry.taxLabel;
+
+    if (taxEl && taxLabels[planId]) {
+      taxEl.textContent = taxLabels[planId]!;
+    }
+
+    if (!amountEl) continue;
+
+    const discounted = promo ? computeDiscountedPriceDisplay(basePrice, promo.percentOff) : null;
+    if (promo && discounted && originalEl) {
+      originalEl.textContent = basePrice;
+      originalEl.hidden = false;
+      amountEl.classList.add('pricing-amount-discounted');
+      amountEl.innerHTML = `${escapeHtml(discounted)}<sup class="pricing-asterisk" title="See offer details below">*</sup>`;
+    } else {
+      if (originalEl) {
+        originalEl.textContent = '';
+        originalEl.hidden = true;
+      }
+      amountEl.classList.remove('pricing-amount-discounted');
+      amountEl.textContent = basePrice;
+    }
+  }
+}
+
+function renderPromoUi(promo: ActivePromoConfig | null): void {
+  const bannerEl = document.querySelector<HTMLElement>('[data-promo-banner]');
+  const footnoteEl = document.querySelector<HTMLElement>('[data-promo-footnote]');
+
+  if (!promo) {
+    if (bannerEl) bannerEl.hidden = true;
+    if (footnoteEl) footnoteEl.hidden = true;
+    return;
+  }
+
+  if (bannerEl) {
+    const badgeHtml = promo.badge
+      ? `<span class="badge badge-emerald">${escapeHtml(promo.badge)}</span>`
+      : `<span class="badge badge-emerald">${promo.percentOff}% Off</span>`;
+
+    bannerEl.innerHTML = `
+      <div class="promo-banner-content">
+        ${badgeHtml}
+        <p class="promo-banner-text">${renderSafeInlineMarkdown(promo.bannerMarkdown)}</p>
+      </div>
+      <div class="promo-code-actions">
+        <code class="promo-code-chip">${escapeHtml(promo.code)}</code>
+        <button type="button" class="btn btn-secondary btn-sm" data-copy-promo-btn>
+          Copy code
+        </button>
+      </div>
+    `;
+    bannerEl.hidden = false;
+
+    const copyBtn = bannerEl.querySelector<HTMLButtonElement>('[data-copy-promo-btn]');
+    copyBtn?.addEventListener('click', () => {
+      void navigator.clipboard
+        ?.writeText(promo.code)
+        .then(() => {
+          copyBtn.textContent = 'Copied!';
+          window.setTimeout(() => {
+            copyBtn.textContent = 'Copy code';
+          }, 2000);
+        })
+        .catch(() => {
+          copyBtn.textContent = promo.code;
+        });
+    });
+  }
+
+  if (footnoteEl && promo.footnoteMarkdown.trim()) {
+    footnoteEl.innerHTML = renderSafeInlineMarkdown(promo.footnoteMarkdown);
+    footnoteEl.hidden = false;
   }
 }
 
@@ -115,6 +195,18 @@ async function initPricingPage(): Promise<void> {
   if (emailInput && prefillEmailParam) {
     emailInput.value = prefillEmailParam;
   }
+
+  const basePrices: Record<PaidPlanId, string> = {
+    pro: PLANS.find(p => p.id === 'pro')?.fallbackPrice ?? '$7',
+    power: PLANS.find(p => p.id === 'power')?.fallbackPrice ?? '$11'
+  };
+  const taxLabels: Partial<Record<PaidPlanId, string>> = {};
+  let activePromo: ActivePromoConfig | null = null;
+
+  // Load active promo from /discounts.json
+  activePromo = await loadActivePromo();
+  renderPromoUi(activePromo);
+  renderDisplayedPrices(basePrices, taxLabels, activePromo);
 
   const config = getPaddleConfig();
   const configured = isPaddleConfigured(config);
@@ -167,7 +259,10 @@ async function initPricingPage(): Promise<void> {
       btn.textContent = 'Opening checkout…';
 
       const email = emailInput?.value.trim() || undefined;
-      void openPlanCheckout(planId, email)
+      const discountCode =
+        activePromo && activePromo.autoApply !== false ? activePromo.code : undefined;
+
+      void openPlanCheckout(planId, email, discountCode)
         .catch(err => {
           const message = err instanceof Error ? err.message : 'Unable to open checkout.';
           setStatusBanner(
@@ -185,8 +280,14 @@ async function initPricingPage(): Promise<void> {
   // Hydrate localized prices from Paddle.PricePreview
   if (configured) {
     try {
-      const localized = await fetchLocalizedPrices(config);
-      applyLocalizedPrices(localized);
+      const localized: LocalizedPriceMap = await fetchLocalizedPrices(config);
+      for (const planId of ['pro', 'power'] as const) {
+        const entry = localized[planId];
+        if (!entry) continue;
+        basePrices[planId] = entry.formattedTotal;
+        taxLabels[planId] = entry.taxLabel;
+      }
+      renderDisplayedPrices(basePrices, taxLabels, activePromo);
     } catch (err) {
       console.warn('[FCR Paddle] PricePreview fallback to USD:', err);
     }

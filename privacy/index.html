@@ -6,7 +6,7 @@
     <title>Privacy Policy — Full Calendar Remastered</title>
     <meta
       name="description"
-      content="Privacy Policy for Full Calendar Remastered and its strictly GDPR-compliant, Zero Data Retention Managed AI service."
+      content="Privacy Policy for Full Calendar Remastered — local-first Obsidian calendar, Google API Limited Use compliance, Paddle billing, and GDPR Zero Data Retention Managed AI."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,51 +31,155 @@
         <article class="prose">
           <div class="prose-header">
             <span class="badge badge-emerald" style="margin-bottom: 12px">
-              GDPR &amp; Zero Data Retention
+              GDPR · Zero Data Retention · Google API Limited Use
             </span>
             <h1>Privacy Policy</h1>
-            <p class="prose-meta">Effective date: November 2026 · full-calendar-remastered.in</p>
+            <p class="prose-meta">Effective date: December 4, 2026 · full-calendar-remastered.in</p>
           </div>
 
           <p>
-            <strong>Full Calendar Remastered</strong> is a privacy-first calendar plugin for
-            Obsidian. Core calendar synchronization and note management run locally on your device.
-            We do not sell personal data, serve advertisements, or store your calendar events on our
-            servers.
+            <strong>Full Calendar (Remastered)</strong> (also referred to as
+            <strong>Full Calendar Remastered</strong>) is a privacy-first calendar plugin for
+            Obsidian that allows you to synchronize and manage your calendars and tasks directly
+            within Obsidian. Core calendar synchronization and note management run locally on your
+            device. We do not sell personal data, serve advertisements, or persistently store your
+            calendar events, tasks, or credentials on our servers.
           </p>
 
-          <h2>1. Local-First Core Plugin</h2>
+          <h2>1. Local-First Core Plugin &amp; Information We Access</h2>
+          <p>
+            With your explicit permission, the plugin accesses only the minimum data required from
+            your configured calendar and task providers (such as Google Calendar, Google Tasks,
+            Microsoft Outlook, CalDAV, and ICS):
+          </p>
           <ul>
             <li>
-              <strong>Local Storage Only:</strong> Calendar configurations, OAuth tokens, and local
-              notes stay within your Obsidian vault and device storage.
+              <strong>Calendar Lists:</strong> Metadata about your calendars so you can select and
+              display them in Obsidian.
             </li>
             <li>
-              <strong>Direct Provider Sync:</strong> Google Calendar, Google Tasks, CalDAV, and ICS
-              connections communicate directly over HTTPS/TLS between Obsidian and your chosen
-              provider.
+              <strong>Calendar Events:</strong> Event titles, descriptions, start and end times,
+              recurrence rules, and attendees.
             </li>
             <li>
-              <strong>Transient OAuth Exchange:</strong> When using the default OAuth client, a
-              stateless intermediary worker processes the authorization code solely in memory to
-              complete login and immediately discards it.
+              <strong>Tasks (when enabled):</strong> Task lists, task titles, notes, due dates, and
+              completion status from providers such as Google Tasks or CalDAV Tasks.
+            </li>
+            <li>
+              <strong>Account Email Address:</strong> Your primary email address from connected
+              OAuth providers, used solely to identify and display the connected account inside the
+              plugin settings interface within Obsidian.
+            </li>
+          </ul>
+          <p>
+            We do <strong>not</strong> access any other account data or local Obsidian vault files
+            beyond what is required to display and manage your calendar events and tasks. Accessed
+            data is used <strong>solely for displaying and managing events and tasks</strong> within
+            Obsidian, is cached only in memory during your active session, and is discarded when the
+            session ends. No calendar or task data is persistently stored on any remote servers
+            controlled by Full Calendar Remastered.
+          </p>
+
+          <h2>2. Google API Services User Data Policy &amp; OAuth Scopes</h2>
+          <p>
+            Full Calendar Remastered’s use and transfer to any other app of information received
+            from Google APIs will adhere to the
+            <a
+              href="https://developers.google.com/terms/api-services-user-data-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Google API Services User Data Policy</a
+            >, including the Limited Use requirements.
+          </p>
+          <p>
+            <strong>No AI/ML Model Training on Google User Data:</strong> Data obtained through
+            Google APIs is <strong>never</strong> used to develop, improve, or train generalized
+            artificial intelligence (AI) or machine learning (ML) models.
+          </p>
+          <p>
+            For Google integrations, the plugin requests only the following OAuth scopes, used
+            strictly for their designated purposes within Obsidian:
+          </p>
+          <ul>
+            <li>
+              <code>https://www.googleapis.com/auth/calendar.events</code> — View and edit events on
+              all your calendars (required for core two-way calendar synchronization and event
+              management).
+            </li>
+            <li>
+              <code>https://www.googleapis.com/auth/calendar.readonly</code> — See and download any
+              calendar you can access using your Google Calendar (required to list and import your
+              calendars).
+            </li>
+            <li>
+              <code>https://www.googleapis.com/auth/tasks</code> — Create, edit, organize, and
+              permanently delete your tasks (required for Google Tasks synchronization and
+              management).
+            </li>
+            <li>
+              <code>email</code> — View your primary email address, used solely to identify and
+              display the connected Google account inside the plugin settings interface within
+              Obsidian.
             </li>
           </ul>
 
-          <h2>2. Managed AI Service (Strictly GDPR Compliant &amp; Zero Data Retention)</h2>
+          <h2>3. Data Protection, Security &amp; Outbound Network Requests</h2>
+          <ul>
+            <li>
+              <strong>Encryption in Transit:</strong> All calendar and task data is transmitted
+              directly between your device and your chosen providers (Google, Microsoft, CalDAV,
+              ICS) over secure HTTPS/TLS connections. The plugin does not proxy or store this data
+              on external servers.
+            </li>
+            <li>
+              <strong>Local Storage Only:</strong> Calendar configurations, OAuth tokens, and local
+              notes stay locally within your Obsidian vault and device storage and are never
+              transmitted to or stored on servers controlled by Full Calendar Remastered or third
+              parties.
+            </li>
+            <li>
+              <strong>Transient OAuth Intermediary Server:</strong> During Google or Microsoft
+              Outlook OAuth authentication (when using the default OAuth client), a temporary
+              stateless intermediary worker hosted on <strong>Cloudflare Workers</strong>
+              (<code>gcal-proxy-server.plugin-fcr.workers.dev</code>) processes the authorization
+              code solely in memory to complete the OAuth exchange. This data is never logged or
+              stored and is immediately discarded after use.
+            </li>
+            <li>
+              <strong>User-Controlled Environment:</strong> Data security within your local vault
+              depends on user-controlled protections such as operating system security, filesystem
+              permissions, and Obsidian vault or device-level encryption.
+            </li>
+            <li>
+              <strong>Outbound Network Requests:</strong> To support external calendar
+              synchronization, dynamic UI/date assets (such as Plotly and date-holidays), optional
+              weather forecasts, or local companions, the plugin makes documented outbound network
+              connections. For a complete list of endpoints, triggers, and purposes, see the
+              <a
+                href="https://obsidian-full-calendar-remastered.github.io/plugin-full-calendar/user/reference/network_requests/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Outbound Network Requests</a
+              >
+              documentation page.
+            </li>
+          </ul>
+
+          <h2>4. Managed AI Service (Strictly GDPR Compliant &amp; Zero Data Retention)</h2>
           <p>
             When you use the optional Calendar Agent in <strong>Free trial and managed plans</strong>
-            mode (<code>https://gateway.full-calendar-remastered.in</code>), the service adheres to strict
-            European GDPR data minimization and Zero Data Retention (ZDR) principles:
+            mode (<code>https://gateway.full-calendar-remastered.in</code>), the service adheres to
+            strict European GDPR data minimization and Zero Data Retention (ZDR) principles:
           </p>
           <ul>
             <li>
               <strong>Zero Prompt &amp; Calendar Content Storage:</strong> Prompts, assistant
               responses, cached calendar event details, and optional weather forecasts (when
-              enabled) are processed transiently in memory and forwarded to stateless EU-hosted AI
-              inference endpoints with Zero Data Retention active and API model training disabled.
-              The agent never accesses or transmits your Obsidian vault notes or ActivityWatch logs,
-              and no prompt text, completion text, or calendar event content is logged or persisted.
+              enabled) are processed strictly transiently in memory to fulfill your explicit request
+              and forwarded to stateless EU-hosted AI inference endpoints with Zero Data Retention
+              active and API model training disabled. The agent never accesses or transmits your
+              Obsidian vault notes or ActivityWatch logs, and no prompt text, completion text, or
+              calendar event content is ever logged or persisted.
             </li>
             <li>
               <strong>Local-Only Conversation History:</strong> Chat transcripts and staged event
@@ -91,29 +195,37 @@
             <li>
               <strong>Privacy-Safe Usage Accounting:</strong> To track Weighted Token Credit (WTC)
               balances and prevent automated trial abuse, our gateway records only aggregate token
-              counts, credit ledger balances, and coarse daily subnet counters (IPv4 <code>/24</code>
-              or IPv6 <code>/48</code>). Raw client IP addresses are not stored.
+              counts (<code>uncached_input_tokens</code>, <code>cached_input_tokens</code>,
+              <code>output_tokens</code>), credit ledger balances, and coarse daily subnet counters
+              (IPv4 <code>/24</code> or IPv6 <code>/48</code>). Raw client IP addresses are not
+              stored.
             </li>
           </ul>
 
-          <h2>3. Bring Your Own Key (BYOK) Mode</h2>
+          <h2>5. Bring Your Own Key (BYOK) Mode</h2>
           <p>
             If you switch the Calendar Agent to BYOK mode, requests travel directly from your device
-            to your chosen OpenAI-compatible endpoint (cloud or local) without passing through our
-            gateway, and that provider’s privacy policy applies.
+            to your chosen OpenAI-compatible endpoint (cloud or local, such as OpenAI, Anthropic,
+            Groq, Ollama, or LM Studio) without passing through our gateway, and that provider’s
+            privacy policy applies.
           </p>
 
-          <h2>4. Payments &amp; Merchant of Record (Paddle)</h2>
+          <h2>6. Payments &amp; Merchant of Record (Paddle)</h2>
           <p>
             Paid subscriptions (<strong>Pro</strong> and <strong>Power</strong>) are processed by
-            <strong>Paddle</strong> as our Merchant of Record. Paddle collects and processes payment
-            details, billing address, email, and applicable VAT/sales tax in accordance with Paddle’s
-            Privacy Policy. Full Calendar Remastered never receives or stores your credit card or
-            banking information. Your email address is used solely to deliver your license key and
-            essential subscription notices.
+            <strong>Paddle.com</strong> as our Merchant of Record. Paddle collects and processes
+            payment details, billing address, email, and applicable VAT/sales tax in accordance with
+            <a
+              href="https://www.paddle.com/legal/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Paddle’s Privacy Policy</a
+            >. Full Calendar Remastered never receives or stores your credit card or banking
+            information. Your email address is used solely to deliver your license key and essential
+            subscription notices.
           </p>
 
-          <h2>5. Cookieless Website &amp; Operational Analytics</h2>
+          <h2>7. Cookieless Website &amp; Operational Analytics</h2>
           <p>
             To understand overall site traffic, documentation usage, and service capacity purely for
             operational and logistics purposes, we use self-hosted, cookieless, privacy-first
@@ -122,17 +234,33 @@
             addresses.
           </p>
 
-          <h2>6. Your Rights &amp; Opt-Out</h2>
-          <p>
-            Under GDPR, you may request information about or deletion of any subscription license
-            record associated with your email, deactivate your devices anytime inside Obsidian
-            settings, or stop using Managed AI at any time.
-          </p>
+          <h2>8. Your Rights, Data Deletion &amp; Opt-Out</h2>
+          <ul>
+            <li>
+              <strong>Disconnect &amp; Revoke Calendar Access:</strong> You are free to opt out at
+              any time. Disconnecting your Google, Microsoft, or other calendar accounts in plugin
+              settings immediately removes all synchronized calendar data and locally stored OAuth
+              tokens from Full Calendar Remastered. You can also revoke Google OAuth access directly
+              at any time via your
+              <a
+                href="https://myaccount.google.com/permissions"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Google Account Permissions</a
+              >.
+            </li>
+            <li>
+              <strong>GDPR &amp; Subscription Data Rights:</strong> Under GDPR, you may request
+              information about or deletion of any subscription license record associated with your
+              email, deactivate your devices anytime inside Obsidian settings, or stop using Managed
+              AI at any time.
+            </li>
+          </ul>
 
-          <h2>7. Contact</h2>
+          <h2>9. Contact</h2>
           <p>
-            Questions about this Privacy Policy or data protection can be directed to
-            <span data-support-contact></span>.
+            Questions about this Privacy Policy, Google OAuth data handling, or GDPR data protection
+            can be directed to <span data-support-contact></span>.
           </p>
         </article>
       </div>

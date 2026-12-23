@@ -19,17 +19,17 @@ Marketing, AI Agent overview, legal, and Paddle.js checkout website for **Full C
    ```
 2. Install and run:
    ```bash
-   npm install
-   npm run dev
+   pnpm install
+   pnpm run dev
    ```
 3. Typecheck and build production bundle:
    ```bash
-   npm run build
+   pnpm run build
    ```
 
 ## Cloudflare Pages Deployment
 1. **Build settings** (**Workers & Pages → Project → Settings → Builds & deployments**):
-   - **Build command:** `npm run build`
+   - **Build command:** `pnpm run build`
    - **Build output directory:** `dist`
 2. **Build Environment Variables** (**Settings → Variables and secrets** — set all 4 as **Text** build variables so Vite bakes them into `dist/` at build time):
    - `VITE_PADDLE_ENV`: `sandbox` (for testing) or `production` (for go-live — automatically selects `staging-gateway.full-calendar-remastered.in` vs. `gateway.full-calendar-remastered.in`)

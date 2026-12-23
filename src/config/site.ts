@@ -41,16 +41,16 @@ export function hasSupportEmail(): boolean {
 export const PLANS: readonly PlanSpec[] = [
   {
     id: 'trial',
-    name: 'Free Trial',
+    name: 'Free',
     tagline: 'Explore the Calendar Agent right inside Obsidian — no signup or card required.',
     fallbackPrice: '$0',
-    cadence: 'one-time lifetime',
-    allowance: '1,000,000 credits (lifetime)',
-    estimatedUsage: 'Est. ~100–200 typical calendar requests',
+    cadence: '/ month',
+    allowance: '2,000,000 credits / month',
+    estimatedUsage: 'Est. ~200–400 typical calendar requests / month',
     ctaLabel: 'Setup Guide in Obsidian',
     features: [
-      'Up to 1M input, 10M cached, or 250K output tokens',
-      '1 active device · 16K token context window',
+      '500,000 daily credit cap · resets every 30 days',
+      '1 active device · 16K context (auto-compacting)',
       'Strictly GDPR-compliant & Zero Data Retention (EU)',
       'Approval-gated calendar creates, edits & deletes',
       'No account, credit card, or API key required'
@@ -68,8 +68,8 @@ export const PLANS: readonly PlanSpec[] = [
     featured: true,
     ctaLabel: 'Subscribe to Pro',
     features: [
-      'Up to 10M input, 100M cached, or 2.5M output tokens',
-      '3 active devices · 32K token context window',
+      '3,500,000 daily credit cap · resets monthly',
+      '3 active devices · 32K context (auto-compacting)',
       'Pre-tuned for FCR tool-calling · 10× cached token discount',
       'Strictly GDPR-compliant & Zero Data Retention (EU)',
       'Instant license key emailed after checkout'
@@ -85,8 +85,8 @@ export const PLANS: readonly PlanSpec[] = [
     estimatedUsage: 'Est. ~2,400–4,800 typical requests / month',
     ctaLabel: 'Subscribe to Power',
     features: [
-      'Up to 24M input, 240M cached, or 6M output tokens',
-      '5 active devices · 32K token context window',
+      '8,000,000 daily credit cap · resets monthly',
+      '5 active devices · 64K context (auto-compacting)',
       'High-volume allowance with prorated upgrades',
       'Strictly GDPR-compliant & Zero Data Retention (EU)',
       'Instant license key emailed after checkout'

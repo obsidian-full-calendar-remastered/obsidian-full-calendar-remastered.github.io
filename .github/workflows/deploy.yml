@@ -21,13 +21,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'pnpm'
 
       - name: Install dependencies
-        run: npm install
+        run: pnpm install --frozen-lockfile
 
       - name: Build static site
         env:
@@ -35,7 +41,7 @@ jobs:
           VITE_PADDLE_CLIENT_TOKEN: ${{ vars.VITE_PADDLE_CLIENT_TOKEN }}
           VITE_PADDLE_PRICE_ID_PRO: ${{ vars.VITE_PADDLE_PRICE_ID_PRO }}
           VITE_PADDLE_PRICE_ID_POWER: ${{ vars.VITE_PADDLE_PRICE_ID_POWER }}
-        run: npm run build
+        run: pnpm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

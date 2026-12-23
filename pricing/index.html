@@ -6,7 +6,7 @@
     <title>Pricing &amp; AI Plans — Full Calendar Remastered</title>
     <meta
       name="description"
-      content="Start with a 1,000,000-credit free trial inside Obsidian, or upgrade to Pro ($7/mo) or Power ($11/mo) for GDPR-compliant, Zero Data Retention Managed AI. BYOK is always free."
+      content="Start with a 2,000,000-credit/month Free plan inside Obsidian, or upgrade to Pro ($7/mo) or Power ($11/mo) for GDPR-compliant, Zero Data Retention Managed AI. BYOK is always free."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,7 +36,7 @@
           <h1>Fuel the plugin, keep the tokens.</h1>
           <p class="hero-lead">
             Every single feature works free with any OpenAI-compatible key — zero paywalls.
-            Start instantly inside Obsidian with 1,000,000 free trial credits, or subscribe to cover
+            Start instantly inside Obsidian with 2,000,000 free credits every month, or subscribe to cover
             your managed EU AI usage and directly fund Full Calendar Remastered development.
           </p>
         </div>
@@ -123,10 +123,27 @@
             </details>
 
             <details class="faq-item">
-              <summary>How are Weighted Token Credits (WTC) calculated?</summary>
+              <summary>How are token credits calculated?</summary>
               <div class="faq-body">
-                1 uncached input token = 1 credit, 1 cached input token = 0.1 credits, and 1 output
-                token = 4 credits. Your remaining balance is always visible inside Obsidian settings.
+                Rates are identical across Free, Pro, and Power plans: 1 uncached input token = 1
+                credit, 1 cached input token = 0.1 credits, and 1 output token = 4 credits
+                (generated output costs 4× input tokens). Your remaining balance is always visible
+                at the top of Obsidian Agent settings.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>How do daily credit caps and auto-compaction work?</summary>
+              <div class="faq-body">
+                Each plan includes a daily credit cap (<strong>Free:</strong> 500,000/day ·
+                <strong>Pro:</strong> 3,500,000/day · <strong>Power:</strong> 8,000,000/day,
+                resetting at 00:00 UTC) and a tier-aware auto-compacting context window
+                (<strong>Free:</strong> 16K · <strong>Pro:</strong> 32K · <strong>Power:</strong>
+                64K). During the initial 14-day refund window on new paid subscriptions, daily caps
+                start at 2,000,000/day on Pro and 4,000,000/day on Power. Earlier conversation turns
+                compact automatically when approaching your context limit or when less than 15% of
+                your remaining daily/monthly credits are left — and the chat notifies you
+                transparently whenever compaction happens.
               </div>
             </details>
 
